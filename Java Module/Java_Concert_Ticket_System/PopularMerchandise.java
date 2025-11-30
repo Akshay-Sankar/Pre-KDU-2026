@@ -1,10 +1,7 @@
 package Java_Concert_Ticket_System;
 
 
-import java.io.BufferedReader;
-import java.io.FileInputStream;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 import java.nio.Buffer;
 import java.util.*;
 
@@ -14,8 +11,14 @@ public class PopularMerchandise
     {
         try
         {
-            BufferedReader br = new BufferedReader(new FileReader("D:\\Kickdrum\\KDU\\Pre-KDU 2026\\Java Module\\Java_Concert_Ticket_System\\items.csv"));
+            InputStream is = PopularMerchandise.class.getResourceAsStream("items.csv");
 
+            if (is == null) {
+                System.out.println("File not found!");
+                return;
+            }
+
+            BufferedReader br = new BufferedReader(new InputStreamReader(is));
             Map<String, Integer> itemCount = new HashMap<>();
             PriorityQueue<String> minHeap = new PriorityQueue<>(
                     Comparator.comparingInt(itemCount::get)
