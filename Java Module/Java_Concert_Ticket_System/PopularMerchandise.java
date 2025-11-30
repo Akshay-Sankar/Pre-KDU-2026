@@ -14,7 +14,7 @@ public class PopularMerchandise
     {
         try
         {
-            BufferedReader br = new BufferedReader(new FileReader("D:\\Kickdrum\\KDU Related\\Pre KDU\\pre-kdu-training\\Java_Concert_Ticket_System\\items.csv"));
+            BufferedReader br = new BufferedReader(new FileReader("D:\\Kickdrum\\KDU\\Pre-KDU 2026\\Java Module\\Java_Concert_Ticket_System\\items.csv"));
 
             Map<String, Integer> itemCount = new HashMap<>();
             PriorityQueue<String> minHeap = new PriorityQueue<>(
