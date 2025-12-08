@@ -4,7 +4,7 @@ countGenres = dict()
 
 print("Enter 10 genres:")
 for i in range(0, 10):
-    genre = input()
+    genre = input().lower()
     allGenres.append(genre)
     uniqueGenres.add(genre)
 
