@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Book</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fff1eb, #ffe4f2);
+            font-family: "Segoe UI", "Georgia", serif;
+        }
+
+        .form-card {
+            width: 360px;
+            padding: 30px;
+            border-radius: 16px;
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(255,255,255,0.75),
+                    rgba(255,210,230,0.45)
+                );
+            box-shadow:
+                0 12px 30px rgba(0,0,0,0.12),
+                inset 0 0 0 1px rgba(255,255,255,0.5);
+        }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.9rem;
+            font-style: italic;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 16px;
+            font-size: 0.9rem;
+        }
+
+        input {
+            width: 100%;
+            margin-top: 6px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(0,0,0,0.15);
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #ff9fbf;
+            box-shadow: 0 0 0 2px rgba(255,160,190,0.3);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #ff9fbf, #ffb38a);
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            box-shadow: 0 6px 18px rgba(255,140,170,0.5);
+        }
+
+        .back {
+            display: block;
+            margin-top: 16px;
+            text-align: center;
+            color: #b24b6b;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-card">
+    <h1>Add New Book</h1>
+
+    <form th:action="@{/books}" th:object="${book}" method="post">
+
+        <label>Title</label>
+        <input type="text" th:field="*{title}" required>
+
+        <label>Author</label>
+        <input type="text" th:field="*{author}" required>
+
+        <label>Price</label>
+        <input type="number" step="0.01" th:field="*{price}" required>
+
+        <button type="submit">Save Book</button>
+    </form>
+
+    <a class="back" href="/">← Back to Home</a>
+</div>
+
+</body>
+</html>
