@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Find Book</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fff1eb, #ffe4f2);
+            font-family: "Segoe UI", "Georgia", serif;
+        }
+
+        .form-card {
+            width: 380px;
+            padding: 30px;
+            border-radius: 16px;
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(255,255,255,0.75),
+                    rgba(255,210,230,0.45)
+                );
+            box-shadow:
+                0 12px 30px rgba(0,0,0,0.12),
+                inset 0 0 0 1px rgba(255,255,255,0.5);
+        }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.9rem;
+            font-style: italic;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 16px;
+            font-size: 0.9rem;
+        }
+
+        input {
+            width: 100%;
+            margin-top: 6px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(0,0,0,0.15);
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #ff9fbf;
+            box-shadow: 0 0 0 2px rgba(255,160,190,0.3);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #ff9fbf, #ffb38a);
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.6);
+        }
+
+        .error {
+            color: #b24b6b;
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        .back {
+            display: block;
+            margin-top: 16px;
+            text-align: center;
+            color: #b24b6b;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-card">
+    <h1>Find Book</h1>
+
+    <form th:action="@{/books/search}" method="get">
+        <label>Title</label>
+        <input type="text" name="title" placeholder="Enter book title" required>
+
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="result" th:if="${book}">
+        <p><strong>Title:</strong> <span th:text="${book.title}"></span></p>
+        <p><strong>Author:</strong> <span th:text="${book.author}"></span></p>
+        <p><strong>Price:</strong> ₹ <span th:text="${book.price}"></span></p>
+    </div>
+
+    <div class="error" th:if="${notFound}">
+        Book not found
+    </div>
+
+    <a class="back" href="/">← Back to Home</a>
+</div>
+
+</body>
+</html>

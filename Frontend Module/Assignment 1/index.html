@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Pomodoro Timer</title>
+</head>
+
+<body>
+    <div class="parent">
+        <div class="container">
+            <div id="heading">
+                <h1> Pomodoro Timer </h1>
+            </div>
+
+            <div class="box-container">
+                
+                <div class="box" id="minutes-Ten">
+                    <p id="minutes-ten"></p>
+                </div>
+
+                <div class="middle"> 
+                    <div class="box" id="minutes-One">
+                        <p id="minutes-one"></p>
+                    </div>
+
+                    <div class="box-colon" id="colon"> 
+                        <h4> : </h4>
+                    </div>
+
+                    <div class="box" id="seconds-Ten">
+                        <p id="seconds-ten"></p>
+                    </div>
+                </div>
+
+                <div class="box" id="seconds-One">
+                    <p id="seconds-one"></p>
+                </div>
+            </div>
+
+            <div class="timer-display">
+                <h2> MINUTES </h2>
+                <h2> SECONDS </h2>
+            </div>
+
+            <div class="button-container">
+                <button id="startBtn">Start</button>
+                <button id="pauseBtn">Pause</button>
+                <button id="resetBtn">Reset</button>
+            </div>
+
+            <div class="time-setter">
+                <input type="number" id="customMinutes" placeholder="Minutes (1–60)" min="1" max="60">
+                <button id="setTimerBtn">Set Timer</button>              
+            </div>
+            
+            <div class="sessions">
+                Sessions Completed: <span id="sessions">0</span>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="timer.js"></script>
+</body>
+</html>
